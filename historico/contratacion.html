@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórico · Boletín fiscal</title>
+<meta name="description" content="Síntesis diaria de la información fiscal publicada por las fuentes oficiales españolas.">
+<style>
+  :root {
+    --acento: #993300;
+    --acento-oscuro: #752700;
+    --tinta: #161616;
+    --tinta-media: #3d3d3d;
+    --tinta-suave: #5f5f5f;
+    --regla: #dadada;
+    --regla-suave: #ebebeb;
+    --papel: #ffffff;
+    --fondo: #f7f7f7;
+    --calido: #f5ebe6;
+    --sans: Roboto, 'Segoe UI', 'Helvetica Neue', Arial, Helvetica, sans-serif;
+  }
+</style>
+<link rel="stylesheet" href="../static/estilo.css">
+</head>
+<body>
+<header class="cabecera">
+  <div class="franja">
+    <div class="contenedor franja__dentro">
+      <span>La política fiscal del Estado, cada mañana, desde sus fuentes oficiales</span>
+      <a class="franja__alta" href="mailto:newsletter.fiscal@gmail.com?subject=Alta%20en%20el%20bolet%C3%ADn%20fiscal">Suscríbete</a>
+    </div>
+  </div>
+  <div class="contenedor marca">
+    <a class="marca__nombre" href="../index.html">Boletín fiscal</a>
+    <div class="marca__firma">
+      <img class="marca__logo" src="../static/logo_departamento.svg" alt="Departamento de Análisis de la Economía Española" width="309" height="47">
+      <span class="beta" title="Su contenido y su aspecto pueden cambiar.">Versión beta</span>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Secciones">
+    <ul class="contenedor menu__lista">
+      <li><a href="../index.html">Portada</a></li>
+      <li><a href="../ediciones/index.html">Ediciones</a></li>
+      <li><a href="../informes/index.html">Informes</a></li>
+      <li><a href="../consejo/index.html">Consejo de Ministros</a></li>
+      <li><a href="../historico/index.html" aria-current="page">Histórico</a></li>
+      <li><a href="../fuentes/index.html">Fuentes</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="contenedor pagina">
+<h1 class="titulo-pagina">Histórico</h1>
+<nav class="pestanas" aria-label="Histórico">
+  <a href="../historico/index.html">Consejo de Ministros</a>
+  <a href="../historico/contratacion.html" aria-current="page">Contratación y subvenciones</a>
+</nav>
+<p class="entradilla">Lo que la Plataforma de Contratación del Sector Público y la Base de
+   Datos Nacional de Subvenciones publicaron cada semana, con las mismas cifras que dio el
+   boletín: un expediente cuenta el día de su anuncio y una vez. Solo salen las semanas con
+   edición todos los días; la que sigue en curso o tiene días aún provisionales va más clara,
+   porque todavía puede crecer.</p>
+<div id="grafico" class="grafico"></div>
+<noscript><p class="tenue">Los gráficos necesitan JavaScript. Las cifras de cada día están en
+   <a href="../ediciones/index.html">Ediciones</a> y las de cada reunión, en
+   <a href="../consejo/index.html">Consejo de Ministros</a>.</p></noscript>
+<script src="../static/vega/vega.min.js"></script>
+<script src="../static/vega/vega-lite.min.js"></script>
+<script src="../static/vega/vega-embed.min.js"></script>
+<script>
+  var opciones = {
+    actions: false,
+    renderer: "svg",
+    formatLocale: {"currency": ["", " \u20ac"], "decimal": ",", "grouping": [3], "thousands": "."},
+    timeFormatLocale: {"date": "%d/%m/%Y", "dateTime": "%A, %e de %B de %Y, %X", "days": ["domingo", "lunes", "martes", "mi\u00e9rcoles", "jueves", "viernes", "s\u00e1bado"], "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], "periods": ["AM", "PM"], "shortDays": ["dom", "lun", "mar", "mi\u00e9", "jue", "vie", "s\u00e1b"], "shortMonths": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"], "time": "%H:%M:%S"}
+  };
+  function ancho(caja) { return Math.max(caja.clientWidth - 90, 260); }
+</script>
+<script>
+  (function () {
+    var espec = {"$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json", "config": {"axis": {"domainColor": "#7F7F7F", "gridColor": "#BFBFBF", "labelFontSize": 12, "tickColor": "#7F7F7F", "titleFontSize": 12}, "axisX": {"grid": false}, "font": "Roboto, \u0027Segoe UI\u0027, Arial, sans-serif", "legend": {"labelFontSize": 12, "labelLimit": 0, "orient": "top", "title": null}, "title": {"anchor": "start", "fontSize": 15, "fontWeight": 600}, "view": {"continuousHeight": 300, "continuousWidth": 300, "stroke": null}}, "data": {"name": "data-b324fa81159927acaf7f9b66b7c4b097"}, "datasets": {"data-b324fa81159927acaf7f9b66b7c4b097": [{"estado": "Semana cerrada", "importe": 661.681, "numero": 1442, "semana": "2026-08-31", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1006.533, "numero": 3381, "semana": "2026-08-31", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 16.234, "numero": 2859, "semana": "2026-08-31", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 452.156, "numero": 940, "semana": "2026-08-31", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 48.325, "numero": 1313, "semana": "2026-08-31", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 976.177, "numero": 1931, "semana": "2026-09-07", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1047.106, "numero": 2914, "semana": "2026-09-07", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 19.278, "numero": 3839, "semana": "2026-09-07", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 519.864, "numero": 1003, "semana": "2026-09-07", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 34.924, "numero": 4928, "semana": "2026-09-07", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1355.639, "numero": 2447, "semana": "2026-09-14", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1188.598, "numero": 3516, "semana": "2026-09-14", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 43.008, "numero": 12260, "semana": "2026-09-14", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 570.584, "numero": 1362, "semana": "2026-09-14", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 32.765, "numero": 7759, "semana": "2026-09-14", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 794.716, "numero": 2295, "semana": "2026-09-21", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1343.203, "numero": 3547, "semana": "2026-09-21", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 41.908, "numero": 8413, "semana": "2026-09-21", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 501.862, "numero": 1246, "semana": "2026-09-21", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 36.362, "numero": 1780, "semana": "2026-09-21", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 3485.09, "numero": 2876, "semana": "2026-09-28", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1670.424, "numero": 3960, "semana": "2026-09-28", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 45.423, "numero": 9638, "semana": "2026-09-28", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 680.317, "numero": 1378, "semana": "2026-09-28", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 53.366, "numero": 7941, "semana": "2026-09-28", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1421.927, "numero": 2952, "semana": "2026-10-05", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1180.405, "numero": 3867, "semana": "2026-10-05", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 44.635, "numero": 8647, "semana": "2026-10-05", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 360.916, "numero": 1368, "semana": "2026-10-05", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 63.755, "numero": 5126, "semana": "2026-10-05", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1730.201, "numero": 2393, "semana": "2026-10-12", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1048.047, "numero": 3296, "semana": "2026-10-12", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 39.981, "numero": 7152, "semana": "2026-10-12", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 799.54, "numero": 1173, "semana": "2026-10-12", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 74.692, "numero": 11851, "semana": "2026-10-12", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1275.295, "numero": 3032, "semana": "2026-10-19", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1673.018, "numero": 5619, "semana": "2026-10-19", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 50.099, "numero": 11148, "semana": "2026-10-19", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 610.845, "numero": 1612, "semana": "2026-10-19", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 81.95, "numero": 14331, "semana": "2026-10-19", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1478.305, "numero": 2880, "semana": "2026-10-26", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1560.914, "numero": 4553, "semana": "2026-10-26", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 50.484, "numero": 9307, "semana": "2026-10-26", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 431.195, "numero": 1435, "semana": "2026-10-26", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 64.128, "numero": 16036, "semana": "2026-10-26", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 4136.939, "numero": 2810, "semana": "2026-11-02", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 2752.026, "numero": 3895, "semana": "2026-11-02", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 44.252, "numero": 11466, "semana": "2026-11-02", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 551.311, "numero": 1348, "semana": "2026-11-02", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 44.222, "numero": 3022, "semana": "2026-11-02", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1696.872, "numero": 2826, "semana": "2026-11-09", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1342.204, "numero": 4480, "semana": "2026-11-09", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 52.38, "numero": 11522, "semana": "2026-11-09", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 504.449, "numero": 1491, "semana": "2026-11-09", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 65.758, "numero": 5566, "semana": "2026-11-09", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 1839.024, "numero": 2796, "semana": "2026-11-16", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1327.923, "numero": 4543, "semana": "2026-11-16", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 60.634, "numero": 12267, "semana": "2026-11-16", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 641.851, "numero": 1593, "semana": "2026-11-16", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 166.042, "numero": 5169, "semana": "2026-11-16", "serie": "Concedido (BDNS)"}, {"estado": "Semana cerrada", "importe": 2528.756, "numero": 2679, "semana": "2026-11-23", "serie": "Licitado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1786.912, "numero": 4360, "semana": "2026-11-23", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana cerrada", "importe": 60.086, "numero": 9963, "semana": "2026-11-23", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana cerrada", "importe": 1243.447, "numero": 1490, "semana": "2026-11-23", "serie": "Convocado (BDNS)"}, {"estado": "Semana cerrada", "importe": 99.993, "numero": 5302, "semana": "2026-11-23", "serie": "Concedido (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 1691.068, "numero": 1731, "semana": "2026-11-30", "serie": "Licitado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 1468.591, "numero": 3227, "semana": "2026-11-30", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 64.302, "numero": 13773, "semana": "2026-11-30", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 887.168, "numero": 1636, "semana": "2026-11-30", "serie": "Convocado (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 849.707, "numero": 14117, "semana": "2026-11-30", "serie": "Concedido (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 1649.281, "numero": 1123, "semana": "2026-12-07", "serie": "Licitado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 1484.815, "numero": 2394, "semana": "2026-12-07", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 41.726, "numero": 8031, "semana": "2026-12-07", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 1374.577, "numero": 1105, "semana": "2026-12-07", "serie": "Convocado (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 62.005, "numero": 2643, "semana": "2026-12-07", "serie": "Concedido (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 590.239, "numero": 1359, "semana": "2026-12-14", "serie": "Licitado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 924.024, "numero": 2673, "semana": "2026-12-14", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 67.368, "numero": 12553, "semana": "2026-12-14", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 5286.642, "numero": 1775, "semana": "2026-12-14", "serie": "Convocado (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 294.926, "numero": 17779, "semana": "2026-12-14", "serie": "Concedido (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 2838.14, "numero": 1790, "semana": "2026-12-21", "serie": "Licitado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 6061.627, "numero": 2812, "semana": "2026-12-21", "serie": "Adjudicado (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 37.437, "numero": 6882, "semana": "2026-12-21", "serie": "Contratos menores (PLACSP)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 1831.646, "numero": 1680, "semana": "2026-12-21", "serie": "Convocado (BDNS)"}, {"estado": "Semana en curso o con d\u00edas provisionales", "importe": 315.609, "numero": 3125, "semana": "2026-12-21", "serie": "Concedido (BDNS)"}]}, "encoding": {"color": {"field": "estado", "legend": {"orient": "bottom"}, "scale": {"domain": ["Semana cerrada", "Semana en curso o con d\u00edas provisionales"], "range": ["#7DB749", "#CBE3B6"]}, "type": "nominal"}, "tooltip": [{"field": "semana", "format": "%e de %B de %Y", "timeUnit": "utcyearmonthdate", "title": "Semana del", "type": "temporal"}, {"field": "importe", "format": ",.1f", "title": "Millones de euros", "type": "quantitative"}, {"field": "numero", "format": ",.0f", "title": "Expedientes", "type": "quantitative"}, {"field": "estado", "title": "Estado", "type": "nominal"}], "x": {"axis": {"format": "%e %b", "labelAlign": "left", "labelAngle": 0, "labelOverlap": true, "values": [1788134400000, 1788739200000, 1789344000000, 1789948800000, 1790553600000, 1791158400000, 1791763200000, 1792368000000, 1792972800000, 1793577600000, 1794182400000, 1794787200000, 1795392000000, 1795996800000, 1796601600000, 1797206400000, 1797811200000]}, "field": "lunes", "scale": {"type": "utc"}, "title": "Semana que empieza el lunes", "type": "temporal"}, "x2": {"field": "domingo"}, "y": {"axis": {"format": ",.0f", "title": "Millones de euros", "titleAlign": "left", "titleAnchor": "end", "titleAngle": 0, "titleBaseline": "bottom", "titleX": 0, "titleY": -8}, "field": "importe", "type": "quantitative"}, "y2": {"datum": 0}}, "height": 300, "mark": {"type": "bar"}, "params": [{"bind": {"input": "select", "name": "Serie ", "options": ["Licitado (PLACSP)", "Adjudicado (PLACSP)", "Contratos menores (PLACSP)", "Convocado (BDNS)", "Concedido (BDNS)"]}, "name": "serie", "value": "Licitado (PLACSP)"}], "title": "Importe publicado cada semana", "transform": [{"as": "lunes", "calculate": "toDate(datum.semana)"}, {"as": "domingo", "calculate": "toDate(datum.semana) + 6.75 * 86400000"}, {"filter": "(datum.serie === serie)"}]};
+    var caja = document.getElementById("grafico");
+    espec.width = ancho(caja);
+    vegaEmbed(caja, espec, opciones);
+  })();
+</script>
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__dentro">
+    <div>
+      <p class="pie__marca">Boletín fiscal</p>
+      <p>Cada mañana, lo que publicaron el día anterior el Consejo de Ministros, la AIReF, la
+         AEAT, la IGAE, Fedea, la BDNS y la Plataforma de Contratación. Las cifras salen de
+         reglas; el modelo de lenguaje solo redacta resúmenes, y cada cifra que escribe se
+         contrasta con el documento. <a href="../fuentes/index.html">De dónde sale cada dato</a>.</p>
+      <p class="pie__botones"><a class="boton boton--claro" href="mailto:newsletter.fiscal@gmail.com?subject=Alta%20en%20el%20bolet%C3%ADn%20fiscal">Recibirlo por correo</a>
+         <a class="pie__baja" href="mailto:newsletter.fiscal@gmail.com?subject=Baja%20del%20bolet%C3%ADn%20fiscal">Darse de baja</a></p>
+    </div>
+    <div>
+      <p class="pie__rotulo">Fuentes</p>
+      <ul class="pie__lista">
+        <li><a href="https://www.infosubvenciones.es/bdnstrans/GE/es/index">Base de Datos Nacional de Subvenciones</a></li>
+        <li><a href="https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadNacional/Publicaciones/Paginas/Publicaciones.aspx">Contabilidad nacional de las Administraciones públicas (IGAE)</a></li>
+        <li><a href="https://www.igae.pap.hacienda.gob.es/sitios/igae/es-ES/Contabilidad/ContabilidadPublica/CPE/EjecucionPresupuestaria/Paginas/imejecucionpresupuesto.aspx">Ejecución presupuestaria del Estado (IGAE)</a></li>
+        <li><a href="https://www.airef.es/es/datalab/seguimiento-del-objetivo-de-estabilidad/">Fichas de seguimiento del objetivo de estabilidad (AIReF)</a></li>
+        <li><a href="https://sede.agenciatributaria.gob.es/Sede/datosabiertos/catalogo/hacienda/Informe_mensual_de_Recaudacion_Tributaria.shtml">Informe mensual de recaudación tributaria (AEAT)</a></li>
+        <li><a href="https://contrataciondelestado.es/wps/portal/plataforma">Plataforma de Contratación del Sector Público</a></li>
+        <li><a href="https://documentos.fedea.net/">Publicaciones de Fedea</a></li>
+        <li><a href="https://www.airef.es/es/publicaciones/">Publicaciones de la AIReF</a></li>
+        <li><a href="https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/index.aspx">Referencias del Consejo de Ministros</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
